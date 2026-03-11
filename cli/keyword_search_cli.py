@@ -2,7 +2,7 @@
 
 import argparse
 
-
+from lib.keyword_search import search_command
 def main() -> None:
     parser = argparse.ArgumentParser(description="Keyword Search CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
@@ -14,9 +14,10 @@ def main() -> None:
 
     match args.command:
         case "search":
-            # print the search query here
             print(f"Searching for: {args.query}")
-            pass
+            results = search_command(args.query,5)
+            for i, res in enumerate(results):
+                print(f"{i} {res.title}")
         case _:
             parser.print_help()
 
